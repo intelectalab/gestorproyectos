@@ -1,0 +1,10 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Los scripts y archivos del servidor Linux siempre con fin de linea LF,
+# aunque el repositorio se trabaje en Windows.
+*.sh                     text eol=lf
+deploy/cron/*            text eol=lf
+deploy/nginx/*.conf      text eol=lf
+deploy/php/*.ini         text eol=lf
+deploy/env/*             text eol=lf

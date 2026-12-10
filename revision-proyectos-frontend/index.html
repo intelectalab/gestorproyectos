@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revisión de Proyectos</title>
+    <script>
+      // En un host publico se fuerza HTTPS (y se piden por HTTPS los recursos http://).
+      // En desarrollo y en la red local (IP privada, .local, .localhost, .test) se deja http.
+      (function () {
+        var h = location.hostname;
+        var local = h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1'
+          || /^10\./.test(h) || /^192\.168\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h)
+          || /\.(local|localhost|test)$/.test(h);
+        if (local) return;
+        if (location.protocol === 'http:') {
+          location.replace('https:' + location.href.substring(location.protocol.length));
+          return;
+        }
+        var csp = document.createElement('meta');
+        csp.httpEquiv = 'Content-Security-Policy';
+        csp.content = 'upgrade-insecure-requests';
+        document.head.appendChild(csp);
+      })();
+      // Aplica el tema guardado antes de pintar para evitar el parpadeo.
+      try {
+        if (localStorage.getItem('rp_tema') === 'oscuro') document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

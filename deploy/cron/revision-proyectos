@@ -1,0 +1,13 @@
+# Tareas programadas de REVISION DE PROYECTOS.
+# Copiar a /etc/cron.d/revision-proyectos (propietario root, permisos 644).
+# Corren con el usuario www-data, el mismo de PHP-FPM, para no dejar archivos de otro dueño.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Programador de Laravel: cada minuto revisa que tocar.
+#   00:10 proyectos:recalcular-avance   (avance y semaforo de proyectos en ejecucion)
+#   07:00 notificaciones:vencimientos   (avisos de entregables por vencer y vencidos)
+* * * * * www-data cd /var/www/revision-proyectos/revision-proyectos-backend && /usr/bin/php8.4 artisan schedule:run >> /dev/null 2>&1
+
+# Respaldo diario de la base de datos y de los archivos subidos (02:30).
+30 2 * * * root /var/www/revision-proyectos/deploy/respaldo.sh >> /var/log/revision-proyectos-respaldo.log 2>&1

@@ -1,0 +1,35 @@
+# Raiz del proyecto REVISION DE PROYECTOS
+# Cada carpeta (backend y frontend) tiene ademas su propio .gitignore.
+
+# En el repositorio solo va el codigo (backend y frontend), deploy/ y las
+# plantillas de entorno. La documentacion y el prototipo se quedan locales.
+/docs/
+/Evaluaci*n de Proyectos de Investigaci*n.html
+
+# Configuracion local de herramientas (Claude Code, editores)
+.claude/
+.vscode/
+.idea/
+*.code-workspace
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Respaldos y temporales
+*.bak
+*.tmp
+*.log
+~$*
+
+# Respaldos de la base y de los archivos subidos (deploy/respaldo.sh), si se
+# guardan dentro del proyecto: tienen datos personales y no van al repositorio.
+respaldos/
+*.sql.gz
+*.tar.gz
+
+# Variables de entorno reales. Si se suben: las plantillas de deploy/env y los
+# .env.development / .env.production del frontend (solo traen la direccion de la API).
+.env
+.env.backup
